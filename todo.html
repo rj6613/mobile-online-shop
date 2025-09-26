@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>todo list</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('hello.jfif') ;
+      background-size: cover;
+      background-attachment: fixed;
+    
+    
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    .navbar {
+      background-color: rgba(0, 123, 255, 0.8);
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .navbar button {
+      background-color: #fff;
+      color: #0e1114;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    .navbar button:hover {
+      background-color: #dcdce1;
+    }
+    .section {
+      display: none;
+      padding: 20px;
+      margin: 20px auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    input, button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+    .todo-buttons {
+      display: flex;
+      gap: 5px;
+    }
+    .edit-btn {
+      background-color: #ffc107;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .delete-btn {
+      background-color: #ff4d4d;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="overlay"></div> 
+
+  <div class="navbar">
+    <button onclick="showSection('login-section')">Login</button>
+    <button onclick="showSection('school-form-section')">School Form</button>
+    <button onclick="showSection('todo-section')">Todo List</button>
+  </div>
+
+  <div class="section" id="login-section">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="section" id="school-form-section">
+    <h2>School Form</h2>
+    <input type="text" id="student-name" placeholder="Student Name">
+    <input type="text" id="grade" placeholder="Grade">
+    <input type="text" id="subject" placeholder="Subject">
+    <button onclick="submitForm()">Submit</button>
+  </div>
+
+  <div class="section" id="todo-section">
+    <h2>Todo List</h2>
+    <input type="text" id="todo-input" placeholder="Add a new task">
+    <button onclick="addTodo()">Add Task</button>
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script>
+    document.getElementById('login-section').style.display = 'block';
+
+    function showSection(sectionId) {
+      const sections = document.querySelectorAll('.section');
+      sections.forEach(section => section.style.display = 'none');
+      document.getElementById(sectionId).style.display = 'block';
+    }
+
+    function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      if (username && password) {
+        alert(`Welcome, ${username}!`);
+      } else {
+        alert('Please enter both username and password.');
+      }
+    }
+
+    function submitForm() {
+      const studentName = document.getElementById('student-name').value;
+      const grade = document.getElementById('grade').value;
+      const subject = document.getElementById('subject').value;
+      if (studentName && grade && subject) {
+        alert(`Form submitted for ${studentName}, Grade: ${grade}, Subject: ${subject}`);
+      } else {
+        alert('Please fill out all fields.');
+      }
+    }
+
+    function addTodo() {
+      const todoInput = document.getElementById('todo-input');
+      const todoList = document.getElementById('todo-list');
+
+      if (todoInput.value.trim() === '') {
+        alert('Please enter a task.');
+        return;
+      }
+
+      const li = document.createElement('li');
+
+      const taskText = document.createElement('span');
+      taskText.textContent = todoInput.value;
+
+      const buttonContainer = document.createElement('div');
+      buttonContainer.className = 'todo-buttons';
+
+      const editBtn = document.createElement('button');
+      editBtn.textContent = 'Edit';
+      editBtn.className = 'edit-btn';
+      editBtn.onclick = function() {
+        editTask(taskText);
+      };
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.className = 'delete-btn';
+      deleteBtn.onclick = function() {
+        todoList.removeChild(li);
+      };
+
+      buttonContainer.appendChild(editBtn);
+      buttonContainer.appendChild(deleteBtn);
+
+      li.appendChild(taskText);
+      li.appendChild(buttonContainer);
+      todoList.appendChild(li);
+      todoInput.value = '';
+    }
+
+    function editTask(taskText) {
+      const newText = prompt('Edit your task:', taskText.textContent);
+      if (newText !== null && newText.trim() !== '') {
+        taskText.textContent = newText;
+      }
+    }
+  </script>
+</body>
+</html>

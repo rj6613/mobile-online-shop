@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      /* background-image: url('dashboard.jfif') */
+      /* background-image: url(rizwan.png); */
+      background-repeat: no-repeat;
+    }
+    /* Navigation Bar Styles */
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+       background-color: #959393;
+      padding: 20px 15px;
+    }
+    .navbar .left-links {
+      display: flex;
+      gap: 20px;
+    }
+    .navbar .right-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .navbar button, .navbar a {
+      color: #fff;
+      background-color: #dd2160;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .navbar button:hover, .navbar a:hover {
+      background-color: #0c07a3;
+    }
+    /* Dashboard Content Styles */
+    .dashboard-container {
+      padding: 0px;  
+      text-align: center;
+      
+    }
+    .dashboard-container h3 {
+      color: #171816e6;
+
+    }
+    .dashboard-container h4{
+      color: #090908;
+    }
+    .dashboard-container p {
+      color: #751212;
+    }
+    .dashboard {
+  max-width: 1100px;
+  margin: 0px auto;
+  padding: 0px ;
+
+
+}
+
+.products {
+  display: flex;
+  flex-wrap:wrap;
+  justify-content:last baseline;
+
+}
+
+.product {
+  margin: 50px;
+  width: calc(25.33% - 20px);
+}
+
+.product img {
+  width: 100%;
+  height: 150px;
+  object-fit:cover;
+  border-radius: 10px;
+
+}
+
+.product h2 {
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 10px;
+}
+
+.product p {
+  font-size: 13px;
+  color: #0f0f0e;
+}
+body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      /* background-image:url('hello.jfif') ; */
+      background-image: linear-gradient rgba(0,0,0,0.1)rgba(0,0,0,0.1);
+      background-size: cover;
+      background-attachment: fixed;
+}
+      
+    
+    
+    .section {
+      display: none;
+      padding: 20px;
+      margin: 20px auto;
+      background: rgba(42, 186, 29, 0.9);
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 400px;
+    }
+    h2 {
+      margin-bottom: 20px;
+    /* }
+    input, button {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      max-width: 300px;
+      border: 1px solid #ccc;
+      border-radius: 4px; */
+    }
+    button {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    ul {
+      list-style-type: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+    .todo-buttons {
+      display: flex;
+      gap: 5px;
+    }
+    .edit-btn {
+      background-color: #ffc107;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .delete-btn {
+      background-color: #ff4d4d;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="left-links">
+      <a href="#">Home</a>
+      <a href="#">Contact</a>
+      <a  href="#">about</a>
+    </div>
+    <div class="navbar">
+  
+      
+    </div>
+    
+    <div class="right-buttons">
+      <button onclick="window.location.href='login.html'">Login</button>
+      <button onclick="window.location.href='signup.html'">Sign Up</button>
+      <button onclick="showSection('todo-section')"> Add Todo List</button>
+    </div>
+  </div>
+
+  
+  <div class="dashboard-container">
+    <h4>RIZWAN MOBILE SHOP</h4> 
+    <h3> OUR PRODUCTS </h3>
+  </div>
+  <div class="dashboard">
+  
+    <div class="products">
+      <div class="product">
+        <img src="rizwan5.jpg" alt="Apple iPhone 13">
+        <h2>Apple iPhone 13</h2>
+        <p>Price: $999</p>
+        <img src="rizwan2.jpg" alt="Google Pixel 6">
+        <h2>i phone,s</h2>
+        <p>Price: price depend on mobile</p>
+        <img src="rizwan6.jpg" alt="Google Pixel 6">
+        <h2>Redmi not12</h2>
+        <p>Price: $599</p>           
+         <img src="FB_IMG_1738561413552.jpg" alt="Google Pixel 6">
+        <h2>i phone 7plus</h2>
+        <p>Price: $999</p>
+        <img src="rizwan1.jpg" alt="Google Pixel 6">
+        <h2>i phone 12pro</h2>
+        <p>Price: $799</p>
+      </div>
+      <div class="product">
+        <img src="samsung1.jpg" alt="Samsung Galaxy S22">
+        <h2>Samsung Galaxy S22</h2>
+        <p>Price: $899</p>
+        <img src="infinix 40 pro.jpg" alt="Google Pixel 6">
+        <h2>infinix 40 pro</h2>
+        <p>Price: $299</p>   
+         <img src="infinix note40 as.jpg" alt="Google Pixel 6">
+        <h2>infinix  note 40</h2>
+        <p>Price: $399</p>
+        <img src="oppo.jpg" alt="Google Pixel 6">
+        <h2>oppo A1k</h2>
+        <p>Price: $199</p>         
+           <img src="infinix hot 40i.jpg" alt="Google Pixel 6">
+        <h2>infinix hot 40i</h2>
+        <p>Price: $199</p>
+      </div>
+      <div class="product">
+        <img src="google1.jpg" alt="Google Pixel 6">
+        <h2>Google Pixel 6</h2>
+        <p>Price: $1199</p>
+            <img src="zana-latif-IcbiC5f4gS8-unsplash.jpg" alt="Google Pixel 6">
+            <h2>i phone 13pro</h2>
+            <p>Price: $999</p>
+            <img src="infinix smart 9.jpg" alt="Google Pixel 6">
+            <h2>infinix smart 9</h2>
+            <p>Price: $299</p> 
+             <img src="realme Gt 9.jpg" alt="Google Pixel 6">
+            <h2>realme Gt9</h2>
+            <p>Price: $799</p>           
+             <img src="realme c65.jpg" alt="Google Pixel 6">
+            <h2>realme c65</h2>
+            <p>Price: $396</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="todo-section">
+    <h2>Todo List</h2>
+    <input type="text" id="todo-input" placeholder="Add a new task">
+    <button onclick="addTodo()">Add Task</button>
+    <ul id="todo-list"></ul>
+  </div>
+  <script>
+
+
+function showSection(sectionId) {
+  const sections = document.querySelectorAll('.section');
+  sections.forEach(section => section.style.display = 'none');
+  document.getElementById(sectionId).style.display = 'block';
+}
+
+
+function submitForm() {
+  const studentName = document.getElementById('student-name').value;
+  const grade = document.getElementById('grade').value;
+  const subject = document.getElementById('subject').value;
+  if (studentName && grade && subject) {
+    alert(`Form submitted for ${studentName}, Grade: ${grade}, Subject: ${subject}`);
+  } else {
+    alert('Please fill out all fields.');
+  }
+}
+
+function addTodo() {
+  const todoInput = document.getElementById('todo-input');
+  const todoList = document.getElementById('todo-list');
+
+  if (todoInput.value.trim() === '') {
+    alert('Please enter a task.');
+    return;
+  }
+
+  const li = document.createElement('li');
+
+  const taskText = document.createElement('span');
+  taskText.textContent = todoInput.value;
+
+  const buttonContainer = document.createElement('div');
+  buttonContainer.className = 'todo-buttons';
+
+  const editBtn = document.createElement('button');
+  editBtn.textContent = 'Edit';
+  editBtn.className = 'edit-btn';
+  editBtn.onclick = function() {
+    editTask(taskText);
+  };
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.textContent = 'Delete';
+  deleteBtn.className = 'delete-btn';
+  deleteBtn.onclick = function() {
+    todoList.removeChild(li);
+  };
+
+  buttonContainer.appendChild(editBtn);
+  buttonContainer.appendChild(deleteBtn);
+
+  li.appendChild(taskText);
+  li.appendChild(buttonContainer);
+  todoList.appendChild(li);
+  todoInput.value = '';
+}
+
+function editTask(taskText) {
+  const newText = prompt('Edit your task:', taskText.textContent);
+  if (newText !== null && newText.trim() !== '') {
+    taskText.textContent = newText;
+  }
+}
+</script>
+</body>
+<script>
+  
+  
+  function showSection(sectionId) {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(section => section.style.display = 'none');
+    document.getElementById(sectionId).style.display = 'block';
+  }
+  
+  
+  function submitForm() {
+    const studentName = document.getElementById('student-name').value;
+    const grade = document.getElementById('grade').value;
+    const subject = document.getElementById('subject').value;
+    if (studentName && grade && subject) {
+      alert(`Form submitted for ${studentName}, Grade: ${grade}, Subject: ${subject}`);
+    } else {
+      alert('Please fill out all fields.');
+    }
+  }
+  
+  function addTodo() {
+    const todoInput = document.getElementById('todo-input');
+    const todoList = document.getElementById('todo-list');
+  
+    if (todoInput.value.trim() === '') {
+      alert('Please enter a task.');
+      return;
+    }
+  
+    const li = document.createElement('li');
+  
+    const taskText = document.createElement('span');
+    taskText.textContent = todoInput.value;
+  
+    const buttonContainer = document.createElement('div');
+    buttonContainer.className = 'todo-buttons';
+  
+    const editBtn = document.createElement('button');
+    editBtn.textContent = 'Edit';
+    editBtn.className = 'edit-btn';
+    editBtn.onclick = function() {
+      editTask(taskText);
+    };
+  
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Delete';
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.onclick = function() {
+      todoList.removeChild(li);
+    };
+  
+    buttonContainer.appendChild(editBtn);
+    buttonContainer.appendChild(deleteBtn);
+  
+    li.appendChild(taskText);
+    li.appendChild(buttonContainer);
+    todoList.appendChild(li);
+    todoInput.value = '';
+  }
+  
+  function editTask(taskText) {
+    const newText = prompt('Edit your task:', taskText.textContent);
+    if (newText !== null && newText.trim() !== '') {
+      taskText.textContent = newText;
+    }
+  }
+  </script>
+  </body>
+  
+ </body>
